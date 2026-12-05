@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="MATRIXLAB: interactive linear algebra for computer graphics. Translation, rotation, scaling and homogeneous coordinates, computed live.">
+<meta name="theme-color" content="#05080a"><meta property="og:title" content="MATRIXLAB — The Mathematics Behind Every Pixel"><meta property="og:description" content="Change a number. See the matrix respond.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23388ecd'/%3E%3Cpath d='M20 75V25l30 30 30-30v50' fill='none' stroke='%23fff' stroke-width='10'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>MATRIXLAB — The Mathematics Behind Every Pixel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<nav id="nav"><div class="w nb"><a class="logo" href="#home">MATRIX<i>LAB</i></a>
+<button id="mb" aria-expanded="false" aria-controls="nl">Menu</button>
+<div class="nl" id="nl"><a href="#home">Home</a><a href="#lab">Interactive Lab</a><a href="#homogeneous">Homogeneous</a><a href="#applications">Applications</a><a href="#studio">Photo Studio</a><a href="#about">About</a><a href="#" id="kb">⌘K</a><a class="btn" href="#lab">Open Lab</a></div></div></nav>
+<main>
+<div class="w" id="home"><div class="hero"><div>
+<div class="eb">Linear Algebra × Computer Graphics</div>
+<h1>The Mathematics Behind <em>Every Pixel.</em></h1>
+<p class="lead">Matrices move, rotate and resize every object on your screen. MATRIXLAB lets you change the numbers and watch a triangle respond, with every coordinate computed live.</p>
+<div class="cta"><a class="btn" href="#lab">Explore the Interactive Lab</a><a class="btn g" href="#concept">Discover the Mathematics</a></div>
+<div class="meta"><span>2D Transformations</span><span>Matrix Operations</span><span>Interactive Visualization</span></div></div>
+<div class="hv"><svg id="hs" class="gr" role="img" aria-label="Animated triangle being translated, rotated and scaled by a homogeneous matrix"></svg>
+<div class="hm"><small>H = T · R · S (live)</small><div id="hm"></div></div></div></div></div>
+<div class="strip"><div><b>→</b>Translation</div><div><b>↻</b>Rotation</div><div><b>⤢</b>Scaling</div><div><b>[x y 1]</b>Homogeneous Coordinates</div></div>
+
+<section id="concept"><div class="w"><div class="eb">The idea</div><h2>Every Object Begins With Coordinates.</h2>
+<p style="max-width:680px">A shape is a list of points. A matrix is a rule that sends every point somewhere new. Apply one rule to all the vertices and the whole object moves, turns or resizes together.</p>
+<div class="steps3"><div><div class="n">01</div><h3>Represent</h3><p>Store the vertices as columns: <code>P = [[1, 4, 2], [1, 1, 3]]</code> for A, B, C.</p></div><div><div class="n">02</div><h3>Transform</h3><p>Apply a transformation such as <code>P′ = MP</code> or <code>P′ = P + t</code>.</p></div><div><div class="n">03</div><h3>Render</h3><p>Draw the new vertices and connect them. The shape on screen is the shape in the math.</p></div></div>
+<div style="margin-top:40px">
+<div class="feat" style="--c:var(--vio)"><div class="big">+t</div><div><h3>Translation</h3><p>Slides every point by the same vector. Real example: a game character walking across the map.</p><div class="fm">x′ = x + tx &nbsp; y′ = y + ty</div></div><div><p>Position changes. Side lengths, angles and area stay the same.</p><a href="#lab" data-go="translation">Try translation →</a></div></div>
+<div class="feat" style="--c:var(--cy)"><div><p>Orientation changes about the origin. Distances and area are preserved, and det R = 1.</p><a href="#lab" data-go="rotation">Try rotation →</a></div><div><h3>Rotation</h3><p>Turns every point by an angle θ around the origin. Real example: a spinning wheel in an animation.</p><div class="fm">R(θ) = [[cos θ, −sin θ],[sin θ, cos θ]]</div></div><div class="big">R(θ)</div></div>
+<div class="feat" style="--c:var(--am)"><div class="big">S</div><div><h3>Scaling</h3><p>Stretches or shrinks coordinates from the origin. Real example: pinch-to-zoom on a design canvas.</p><div class="fm">S = [[sx, 0],[0, sy]]</div></div><div><p>Size changes. Area is multiplied by |sx × sy|.</p><a href="#lab" data-go="scaling">Try scaling →</a></div></div></div></div></section>
+
+<section id="lab"><div class="w"><div class="eb">Interactive Transformation Lab</div><h2>Change a number. See the matrix respond.</h2>
+<p>Original triangle A(1, 1), B(4, 1), C(2, 3), column vectors throughout. Rotation and scaling are about the origin.</p>
+<div class="lab">
+<div class="pn"><div class="tabs" role="tablist" aria-label="Transformation"><button role="tab" data-tab="translation">Translation</button><button role="tab" data-tab="rotation">Rotation</button><button role="tab" data-tab="scaling">Scaling</button><button role="tab" data-tab="compare">Compare All</button></div>
+<div id="c-translation"><div class="cr"><label for="tx">tx</label><div class="row"><input type="range" id="tx" data-k="tx" min="-6" max="6" step=".5"><input type="number" data-k="tx" min="-6" max="6" step=".5" aria-label="tx value"></div></div><div class="cr"><label for="ty">ty</label><div class="row"><input type="range" id="ty" data-k="ty" min="-6" max="6" step=".5"><input type="number" data-k="ty" min="-6" max="6" step=".5" aria-label="ty value"></div></div></div>
+<div id="c-rotation"><div class="cr"><label for="ang">θ (degrees, counter-clockwise)</label><div class="row"><input type="range" id="ang" data-k="ang" min="-180" max="180" step="1"><input type="number" data-k="ang" min="-180" max="180" step="1" aria-label="angle value"></div></div></div>
+<div id="c-scaling"><div class="cr"><label for="sx">sx</label><div class="row"><input type="range" id="sx" data-k="sx" min="-4" max="4" step=".1"><input type="number" data-k="sx" min="-4" max="4" step=".1" aria-label="sx value"></div></div><div class="cr"><label for="sy">sy</label><div class="row"><input type="range" id="sy" data-k="sy" min="-4" max="4" step=".1"><input type="number" data-k="sy" min="-4" max="4" step=".1" aria-label="sy value"></div></div><label class="ck"><input type="checkbox" data-f="uni"> Uniform scaling (sy = sx)</label></div>
+<div id="c-compare"><p style="font-size:14px">Uses the current parameters from each experiment.</p><label class="ck"><input type="checkbox" data-c="translation"> Translation</label><label class="ck"><input type="checkbox" data-c="rotation"> Rotation</label><label class="ck"><input type="checkbox" data-c="scaling"> Scaling</label></div>
+<hr style="border:0;border-top:1px solid var(--ln);margin:14px 0">
+<label class="ck"><input type="checkbox" data-f="showO"> Show original</label><label class="ck"><input type="checkbox" data-f="showT"> Show transformed</label><label class="ck"><input type="checkbox" data-f="coords"> Vertex coordinates</label><label class="ck"><input type="checkbox" data-f="steps"> Show step-by-step solution</label>
+<div class="bt"><button class="btn g" id="reset">Reset</button><button class="btn g" id="orig">Original only</button></div></div>
+<div class="pn"><svg id="gs" class="gr" role="img" aria-label="Coordinate plane with original and transformed triangles"></svg><div class="leg" id="leg"></div></div>
+<div class="pn"><div id="eq" class="eq"></div><div class="tw" id="tb"></div><div id="st" class="cal" style="margin-top:12px"></div><div id="pr" style="margin-top:12px;font-size:14px"></div><p class="note" id="nt" style="margin-top:12px"></p></div>
+</div>
+<h3 style="margin-top:40px">Mathematical verification</h3><p>Every result below is computed from the engine above. Checks marked “default” use the default parameters; checks marked “live” use your current values.</p>
+<div class="pn" id="vf"></div></div></section>
+
+<section id="homogeneous"><div class="w"><div class="eb">Homogeneous coordinates</div><h2>Making translation a matrix multiplication.</h2>
+<p style="max-width:720px">Translation is an addition, but no 2 × 2 matrix can translate arbitrary points. Writing a point as (x, y, 1) lets a 3 × 3 matrix do it. The extra coordinate is a bookkeeping device, not a new spatial dimension. 2D affine transformations commonly use 3 × 3 matrices; 3D ones use 4 × 4.</p>
+<div class="hg"><div class="pn"><div class="cr"><label for="hx">tx</label><div class="row"><input type="range" id="hx" data-k="hx" min="-6" max="6" step=".5"><input type="number" data-k="hx" min="-6" max="6" step=".5" aria-label="homogeneous tx"></div></div><div class="cr"><label for="hy">ty</label><div class="row"><input type="range" id="hy" data-k="hy" min="-6" max="6" step=".5"><input type="number" data-k="hy" min="-6" max="6" step=".5" aria-label="homogeneous ty"></div></div>
+<label class="ck">Input point <select id="hp"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></label>
+<div id="hh"></div></div><div class="pn"><svg id="hg" class="gr" role="img" aria-label="Triangle translated with a homogeneous matrix"></svg></div></div>
+<p style="max-width:720px;margin-top:20px">Because the result is one matrix product, several transformations can be combined by multiplying their matrices first. This is how graphics pipelines apply a chain of operations to millions of vertices.</p></div></section>
+
+<section id="applications"><div class="w"><div class="eb">Real-world applications</div><h2>The same math, everywhere graphics appear.</h2>
+<p style="max-width:720px">This site shows simplified 2D concepts. Real systems also use 3D transformations, projection and more advanced mathematics.</p>
+<div class="app"><div><div class="eb">01 Games</div><h3>Video games</h3><p>Matrices move, rotate and resize characters and objects every frame.</p></div><div><div class="eb">02 Animation</div><h3>Computer animation</h3><p>Models, coordinate systems and character joints are positioned by chained transformations.</p></div><div><div class="eb">03 Design</div><h3>Graphic design</h3><p>Shapes, text and images are scaled, rotated and moved in design tools.</p></div><div><div class="eb">04 CAD</div><h3>CAD and engineering</h3><p>Parts are placed and manipulated in assemblies using transformation matrices.</p></div><div><div class="eb">05 VR</div><h3>Virtual reality</h3><p>Coordinate changes place objects and define the camera viewpoint.</p></div><div><div class="eb">06 Vision</div><h3>Computer vision</h3><p>Geometric transforms align and warp images in vision pipelines.</p></div></div>
+<div id="ap" aria-live="polite"><div class="aph"><div><div class="eb" id="apt1"></div><h3 id="apt2"></h3></div><button class="btn g" id="apclose">Close ✕</button></div>
+<div class="apx"><div><canvas id="ac" role="img" aria-label="Animated example of the selected application"></canvas><p id="acap"></p><div class="apb"><button class="btn g" id="app2">Pause</button><button class="btn" id="apnext">Next example →</button></div></div>
+<div class="apt"><p id="api" style="margin-top:0"></p><div class="eb">What to watch</div><ol id="aps"></ol><div class="eb" id="aml"></div><div id="amx" class="apm"></div><p id="apw" style="font-size:14px"></p></div></div></div>
+<div class="two" style="margin-top:56px"><div><h3>Advantages</h3><ul class="tl"><li><b>Compact.</b> One matrix describes a whole transformation.</li><li><b>Consistent.</b> The same operation applies to every vertex.</li><li><b>Precise.</b> Results are predictable and checkable.</li><li><b>Composable.</b> Multiply matrices to chain transformations.</li></ul></div>
+<div><h3>Future scope</h3><ul class="tl"><li><b>3D</b> transformations with 4 × 4 matrices</li><li><b>Skeletal animation</b> and real-time rendering</li><li><b>Ray tracing</b> and full graphics pipelines</li><li><b>Computer vision</b> and robotics</li><li><b>Artificial intelligence</b>, where linear algebra is the core language</li></ul></div></div></div></section>
+
+<section id="studio"><div class="w"><div class="eb">Photo Studio</div><h2>Transform your own photo with a matrix.</h2>
+<p style="max-width:720px;color:var(--tx2)">Upload any image, then move the sliders. The canvas applies the same T · R · Shear · S matrix you learned above to every pixel, and you can watch the numbers change live.</p>
+<div class="stg"><div><canvas id="sc" role="img" aria-label="Photo transformed by a matrix"></canvas></div>
+<div class="pn stc"><input type="file" id="sf" accept="image/*" style="color:var(--tx2);max-width:100%">
+<label>Rotate <span id="v1">0°</span></label><input type="range" id="sr" min="-180" max="180" value="0">
+<label>Scale <span id="v2">1.00×</span></label><input type="range" id="ss" min=".2" max="2.5" step=".01" value="1">
+<label>Shear <span id="v3">0.00</span></label><input type="range" id="sk" min="-1" max="1" step=".01" value="0">
+<div class="row"><button class="btn g" id="fh">Flip ↔</button><button class="btn g" id="fv">Flip ↕</button><button class="btn g" id="sz">Reset</button></div>
+<div class="eb" style="margin-top:18px">Live matrix (screen coordinates, y points down)</div><div id="smx" style="overflow-x:auto"></div></div></div></div></section>
+<section id="about"><div class="w two"><div><div class="eb">Project information</div><h2>Linear Algebra in Computer Graphics: Geometric Transformations, Real-Life Applications, Advantages, and Future Scope</h2>
+<p>A triangle serves as a simple geometric model to demonstrate translation, rotation, scaling, homogeneous coordinates, and verification through computational calculations.</p>
+<p><b style="color:var(--tx)">Group members:</b> Abdul Rehman, Muhammad Saim, Uzain Ali<br><b style="color:var(--tx)">Program:</b> BS Artificial Intelligence<br><b style="color:var(--tx)">Course:</b> Linear Algebra<br><b style="color:var(--tx)">Tools:</b> Python, NumPy, Matplotlib, interactive web visualization</p></div>
+<div id="quiz" class="pn"><div class="eb">Quick quiz</div><h3 id="qq" style="margin-top:8px"></h3><div id="qa"></div><p id="qf" style="min-height:44px;font-size:14px"></p><div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" id="qs"></span><button class="btn g" id="qr" style="padding:8px 14px">Restart</button></div></div></div></section>
+</main>
+<footer><div class="w"><div><a href="#home">Home</a><a href="#lab">Lab</a><a href="#homogeneous">Homogeneous</a><a href="#applications">Applications</a><a href="#about">About</a></div><div>MATRIXLAB · A student project for Linear Algebra.</div></div></footer>
+<script src="js/main.js"></script></body></html>
